@@ -42,6 +42,10 @@
       {
         "from": "resources/runtime",
         "to": "runtime"
+      },
+      {
+        "from": "resources/7zip",
+        "to": "7zip"
       }
     ],
     "win": {

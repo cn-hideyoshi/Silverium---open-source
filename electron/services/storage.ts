@@ -118,6 +118,18 @@ export function fromMediaUrl(mediaUrl: string): string | null {
 }
 
 export function getBundled7zPath(): string | null {
+  // Ship a full 7-Zip build with the app so archive formats such as RAR/RAR5
+  // work even when the game launcher's optional 7z.exe is unavailable.
+  const packaged = process.resourcesPath
+    ? path.join(process.resourcesPath, '7zip', '7z.exe')
+    : '';
+  const development = path.resolve(process.cwd(), 'resources', '7zip', '7z.exe');
+  for (const candidate of [packaged, development]) {
+    if (candidate && fs.existsSync(candidate)) return candidate;
+  }
+
+  // Backward-compatible fallback for installations that rely on the launcher's
+  // full 7-Zip build instead of the copy distributed with Silverium.
   const direct = path.join(DEFAULT_LAUNCHER_ROOT, '1.2.8.2345', '7z.exe');
   if (fs.existsSync(direct)) return direct;
 
